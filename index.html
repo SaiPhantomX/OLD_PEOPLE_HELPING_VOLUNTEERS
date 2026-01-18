@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderEase | Helping Hands for Our Seniors</title>
+    <meta name="description"
+        content="A premium support platform for elders to find help and schedule meetings with volunteers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Auth Overlay -->
+        <div id="auth-overlay" class="overlay">
+            <div class="glass-card auth-card">
+                <h1>ElderEase</h1>
+                <p>Connecting wisdom with willing hands.</p>
+                <div class="role-selector">
+                    <button id="btn-elder" class="btn primary">I need help</button>
+                    <button id="btn-helper" class="btn secondary">I want to help</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <header>
+            <nav class="glass-nav">
+                <div class="logo">ElderEase</div>
+                <div class="nav-links">
+                    <a href="#" id="nav-home" class="active">Home</a>
+                    <a href="#" id="nav-track">Track My Activity</a>
+                </div>
+                <div class="user-profile">
+                    <span id="user-role-display">Elderly</span>
+                    <div class="avatar" id="avatar"></div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="container">
+            <!-- Tracking View -->
+            <section id="tracking-view" class="view hidden">
+                <div class="hero-section">
+                    <h2>Live Activity Tracker</h2>
+                    <p>Monitor your active requests and upcoming meetings.</p>
+                </div>
+                <div id="tracking-list" class="grid">
+                    <!-- Active tracking items here -->
+                </div>
+            </section>
+            <!-- Elder View: Create Request -->
+            <section id="elder-view" class="view hidden">
+                <div class="hero-section">
+                    <h2>How can we help you today?</h2>
+                    <p>Post a request and a helper will reach out to you.</p>
+                </div>
+
+                <div class="live-map-status glass-card"
+                    style="margin-bottom: 2rem; overflow: hidden; position: relative; padding: 0;">
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=1000"
+                        alt="Map View" style="width: 100%; height: 250px; object-fit: cover;">
+                    <div class="map-overlay-text"
+                        style="position: absolute; bottom: 15px; left: 15px; background: rgba(255,255,255,0.9); padding: 10px 20px; border-radius: 12px; font-weight: 600;">
+                        📍 3 Helpers near you
+                    </div>
+                </div>
+
+                <div class="request-form glass-card">
+                    <h3>Request Assistance</h3>
+                    <div class="input-group">
+                        <label>What do you need help with?</label>
+                        <input type="text" id="req-title" placeholder="e.g., Grocery Shopping, Doctor's Visit">
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea id="req-desc" placeholder="Tell us more about what you need..."></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="input-group">
+                            <label>When?</label>
+                            <input type="datetime-local" id="req-time">
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="req-loc" placeholder="Your address or Meet Link">
+                        </div>
+                    </div>
+                    <button id="post-request" class="btn primary-action">Post Help Request</button>
+                </div>
+
+                <div class="my-requests">
+                    <h3>Your Upcoming Help</h3>
+                    <div id="elder-req-list" class="grid">
+                        <!-- Requests will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Helper View: Browse Requests -->
+            <section id="helper-view" class="view hidden">
+                <div class="hero-section">
+                    <h2>Available Opportunities</h2>
+                    <p>Lend a hand to someone in your community.</p>
+                </div>
+
+                <div id="helper-feed" class="grid">
+                    <!-- Feed items will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Google Map Modal -->
+        <div id="map-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <button class="close-btn">&times;</button>
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.log('Service Worker Failed', err));
+        }
+    </script>
+</body>
+
+</html>

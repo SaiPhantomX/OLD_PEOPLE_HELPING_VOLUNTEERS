@@ -1,0 +1,21 @@
+{
+  "name": "ElderEase Assistant",
+  "short_name": "ElderEase",
+  "description": "Premium assistance platform for elderly individuals.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3211/3211322.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3211/3211322.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

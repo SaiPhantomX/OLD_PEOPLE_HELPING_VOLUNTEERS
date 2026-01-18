@@ -1,0 +1,6 @@
+{
+  "appId": "com.elderease.app",
+  "appName": "ElderEase",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
